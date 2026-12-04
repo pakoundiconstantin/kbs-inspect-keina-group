@@ -1,0 +1,14 @@
+CREATE TABLE app_user (
+    id UUID PRIMARY KEY,
+    username VARCHAR(80) NOT NULL UNIQUE,
+    display_name VARCHAR(160) NOT NULL,
+    password_hash VARCHAR(100) NOT NULL,
+    role VARCHAR(20) NOT NULL CHECK (role IN ('ADMIN', 'TECHNICIAN')),
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE referential
+    ADD COLUMN validated BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE inspection ALTER COLUMN compliant DROP NOT NULL;
